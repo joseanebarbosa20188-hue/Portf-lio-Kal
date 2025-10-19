@@ -1,0 +1,230 @@
+/* GERAIS E RESET */
+:root {
+    --primary-color: #CC3333; /* Vermelho/Laranja de Destaque */
+    --background-color: #FFFFFF;
+    --text-color: #333333;
+    --font-heading: 'Arial', sans-serif;
+    --font-body: 'Roboto', sans-serif; /* Mude para sua fonte preferida */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+/* NAVEGAÇÃO/MENU */
+.navbar {
+    display: flex;
+    justify-content: center;
+    background-color: var(--primary-color);
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    padding: 0 15px;
+    font-weight: bold;
+    transition: opacity 0.3s;
+}
+
+.navbar a:hover {
+    opacity: 0.8;
+}
+
+/* 1. SEÇÃO HOME */
+.hero-section {
+    text-align: center;
+    padding: 50px 20px 80px 20px;
+    background-color: #f4f4f4; /* Um fundo leve para destacar a primeira seção */
+}
+
+.foto-perfil {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%; /* Torna a imagem redonda */
+    object-fit: cover;
+    margin-bottom: 20px;
+    border: 5px solid var(--primary-color);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.hero-section h1 {
+    font-family: var(--font-heading);
+    font-size: 2.5em; /* Grande no mobile */
+    margin-bottom: 5px;
+    color: var(--primary-color);
+}
+
+.hero-section h2 {
+    font-size: 1.2em;
+    font-weight: 400;
+    margin-bottom: 20px;
+}
+
+.hero-section p {
+    max-width: 400px;
+    margin: 0 auto;
+    font-size: 1em;
+}
+
+/* SEÇÕES COMUNS */
+.section-content {
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.section-title {
+    font-size: 1.8em;
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+.section-subtitle {
+    font-size: 1.4em;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.section-intro {
+    max-width: 600px;
+    margin: 0 auto 30px auto;
+}
+
+/* 2. GALERIA TRABALHOS */
+.galeria-trabalhos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.trabalho-card {
+    width: 100%; /* Ocupa 100% no mobile (uma coluna) */
+    max-width: 350px;
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+    text-align: left;
+}
+
+.trabalho-card img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.trabalho-card h4 {
+    color: var(--primary-color);
+    padding: 10px 15px 5px 15px;
+}
+
+.trabalho-card p {
+    padding: 0 15px 15px 15px;
+    font-size: 0.9em;
+    color: #666;
+}
+
+
+/* 3. GALERIA FERRAMENTAS */
+.tools-section {
+    background-color: #f9f9f9;
+}
+
+.galeria-ferramentas {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.ferramenta-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 120px;
+    text-align: center;
+}
+
+.ferramenta-card img {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    margin-bottom: 10px;
+    border-radius: 15px;
+}
+
+.ferramenta-card h4 {
+    font-size: 1em;
+    font-weight: bold;
+}
+
+
+/* 4. SEÇÃO CONTATO */
+.contact-section {
+    padding-bottom: 80px; /* Mais espaço no final */
+}
+
+.contact-info {
+    margin-top: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.1em;
+}
+
+.contact-item i {
+    color: var(--primary-color);
+    font-size: 1.5em;
+}
+
+.contact-item a {
+    color: var(--text-color);
+    text-decoration: none;
+}
+
+/* MEDIA QUERY PARA DESKTOP (PC) */
+@media (min-width: 768px) {
+    
+    .hero-section h1 {
+        font-size: 3.5em;
+    }
+
+    /* Mais de um trabalho por linha no PC */
+    .trabalho-card {
+        width: calc(33% - 20px); /* 3 colunas, ajustado pelo gap */
+        max-width: none;
+    }
+    
+    .galeria-ferramentas {
+        gap: 50px;
+    }
+    
+    .contact-info {
+        flex-direction: row; /* Coloca os contatos lado a lado no PC */
+        justify-content: center;
+        gap: 40px;
+    }
+}
